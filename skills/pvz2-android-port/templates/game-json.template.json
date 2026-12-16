@@ -1,0 +1,28 @@
+{
+  "version": "{{GAME_VERSION}}",
+  "name": "{{MOD_NAME}}",
+  "package": "{{PACKAGE_NAME}}",
+  "version_code": {{VERSION_CODE}},
+  "version_name": "{{VERSION_NAME}}",
+  "obb_name": "{{OBB_NAME}}",
+  "apk_sha256": "{{APK_SHA256}}",
+  "apk_size": {{APK_SIZE}},
+  "obb_sha256": "{{OBB_SHA256}}",
+  "obb_size": {{OBB_SIZE}},
+  "libs": ["libc++_shared", "libNimble", "libPVZ2"],
+  "libs_sha256": {
+    "libPVZ2.so": "{{LIBPVZ2_SHA256}}"
+  },
+  "mod_lib": null,
+  "cdn_url": null,
+  "inputs": {
+    "release": "build-inputs",
+    "apk_asset": "{{ASCII_APK_ASSET_NAME}}",
+    "obb_asset": "{{OBB_NAME}}",
+    "note": "a draft release in this repository; a run reads it with its own token"
+  },
+  "notes": [
+    "{{MOD_NAME}} {{GAME_VERSION}}: package {{PACKAGE_NAME}}, versionCode {{VERSION_CODE}}.",
+    "Mod author: {{MOD_AUTHOR}} · Port author: {{HOST_AUTHOR}}."
+  ]
+}

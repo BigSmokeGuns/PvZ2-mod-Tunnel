@@ -12,7 +12,17 @@
 | 文件 | 内容 |
 |---|---|
 | [docs/DEVELOPMENT-EXPERIENCE.md](docs/DEVELOPMENT-EXPERIENCE.md) | 项目目标与背景、架构/方案演进、关键决策、主要技术难点、问题处理方式、迭代过程、可复用经验与教训、事实/推断对照、缺失范围 |
-| [skills/pvz2-android-port/SKILL.md](skills/pvz2-android-port/SKILL.md) | PvZ2 安卓改版移植到 iOS/Windows 的专用 Skill 定义 |
+| [skills/pvz2-android-port/SKILL.md](skills/pvz2-android-port/SKILL.md) | **可重复执行的移植流水线**（S0 信息收集 → S1 通用文件 → S2 配置 → S3 构建 → S4 文档 → S5 仓库创建 → S6 验收；每阶段有门禁） |
+| [skills/pvz2-android-port/GENERIC-FILES.md](skills/pvz2-android-port/GENERIC-FILES.md) | 与具体 mod 无关的通用文件清单（约 75% 的文件），新改版先整体复用 |
+| [skills/pvz2-android-port/templates/](skills/pvz2-android-port/templates/) | 模板：`game-json` / `hooks-json`、双语 README、占位符说明、README 渲染脚本、工作流说明 |
+
+## 开工前三问（Skill 强制要求）
+
+使用本 Skill 启动任何移植任务时，**必须先向用户确认**（见 SKILL.md §零）：
+
+1. **mod 原作者是谁**（写入 README 与仓库说明的致谢/作者信息）；
+2. **产物是否包含原版 APK 和 OBB**——不包含时，App 首次打开必须引导用户自行导入 APK/OBB；
+3. **是否创建 GitHub 仓库**——创建时，README 与仓库描述里要区分版本与各自的作者。
 
 ## 背景项目（事实来源）
 

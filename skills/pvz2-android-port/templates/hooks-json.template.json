@@ -1,0 +1,6 @@
+{
+  "version": "{{GAME_VERSION}}",
+  "mod_form": "patch",
+  "hooks": [],
+  "note": "patch-type mod: the patched code is already in the text; no hooks to bake. For hook-type or hybrid, fill `hooks` from the recorded hook sites instead."
+}
