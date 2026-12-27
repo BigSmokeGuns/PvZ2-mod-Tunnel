@@ -1,37 +1,48 @@
-# GitHub 工作流与发布模板（S5）
+# GitHub 工作流与发布模板（S5/S6）
 
-仓库 `.github/workflows/` 应包含（以 <MOD> 为改版名，`<mod>.yml` 为文件名）：
+仓库 `.github/workflows/` 的实际文件名以目标工程为准。以下为示例骨架。
 
 | 文件 | 作用 | 触发 |
 |---|---|---|
-| `check.yml` | `bash scripts/check-repo.sh`（仓库一致性门禁） | push main / PR |
-| `<mod>.yml` | macOS 出 iOS/Mac：`fetch-inputs` → `build.sh --ios --slim` → 上传 artifact | workflow_dispatch |
-| `windows-<mod>.yml` | x64 交叉编译 → 打包 zip → Windows 冒烟 → 可选发布 | workflow_dispatch |
-| `publish-ios.yml` | 把 `<mod>.yml` 的 `.ipa` 发到 `ios-v<版本>` release | workflow_dispatch |
-| `angle-windows.yml` | 编译 ANGLE DLL（Windows zip 依赖其产物） | workflow_dispatch |
+| `check.yml` | `bash scripts/check-repo.sh`（一致性门禁） | push / PR |
+| `<mod>.yml` | macOS runner 构建 iOS Slim IPA，上传 artifact | workflow_dispatch |
+| `windows-<mod>.yml` | x64 交叉编译、Slim zip 打包、Windows 冒烟 | workflow_dispatch |
+| `publish-ios.yml` | 将本次 iOS 产物汇入统一 `v<版本>` draft | workflow_dispatch |
+| `angle-windows.yml` | ANGLE DLL（Windows zip 依赖时） | workflow_dispatch |
 
-## 关键约束
+## 输入与顺序
 
-1. **slim 与 full 的选择（S0 的 Q2）**：
-   - `slim`：`build.sh` 加 `--slim`（产物无 APK/OBB，首次打开引导导入）。
-   - `full`：`build.sh` 不加 `--slim`（产物含 APK/OBB）。
-2. **`build-inputs` 草稿 release**：上传 APK 与 OBB 两个资产，资产名必须与
-   `data/game-<版本>.json` 的 `inputs.apk_asset` / `inputs.obb_asset` 完全一致。
-   - **GitHub 会丢弃资产名里的非 ASCII 字符**，用纯 ASCII 名（如 `1.0_<slug>.apk`）。
-3. **运行顺序**：首次先跑 `angle-windows.yml`（产出 `angle-windows-x64`），
-   再跑 `windows-<mod>.yml`；iOS 主流程不依赖 ANGLE。
-4. **发布**：一个版本一条 release（`v<版本>`），双平台文件同 tag；或 iOS 用 `ios-v<版本>`。
-   README 与仓库 About 里写明 mod 原作者与移植作者（见 S4）。
-5. **README 生成**：用 `templates/render-readme.py templates/answers.json <repo>` 填入占位符，
-   不要手写后再忘记改。
+- 默认双平台 Slim：iOS 加 `--slim`，Windows 便携包不附 APK/OBB。
+- 使用 `build-inputs` 草稿 release 作 CI 输入时，用户须授权上传；APK 和 OBB 资产名采用 ASCII，分别与 game json 的 inputs 对应，CI 读取后即弃。游戏文件不入 Git。
+- Q3 决定开发顺序，默认 iOS 优先。Windows 首次构建依赖 ANGLE 产物时先运行 ANGLE。
+- Q5 已有仓库则核实 URL、分支、配置；创建时采用确认的归属、名称、可见性；不创建则本地交付，不执行远程操作。
 
-## 仓库 About 描述（来自 S4）
+## 正式 Release
+
+任一平台完成更新后，从同一提交重新构建两平台，统一 VERSION 和 tag `v<版本>`。例如 0.2.0 的 Windows 和 IPA 均为新构建，即使只有 Windows 代码变动。
+
+1. 两个工作流选择同一目标提交和版本，关闭单平台自动公开发布，先生成 artifact 或统一 draft。
+2. 检查 Windows zip 内 Settings.exe 和游戏启动，iOS Slim 安装导入及真实运行，两个平台均通过 Skill 的 S6。
+3. 校验 ZIP/IPA 文件名及包内版本、VERSION、tag、源提交一致。
+4. 汇集恰好两个正式附件，保证无 APK/OBB；GitHub 自动生成的 source code 除外，CI 输入草稿独立管理。
+5. Release Notes 中列出实际下载文件名、大小和链接，并使用 S6 完成状态决定是否发布。
+6. 经发布授权、两个附件都齐全且已验收后公开同一个 draft，并核对真实页面。
+
+| 平台 | 文件名示例 | 大小 |
+|---|---|---|
+| Windows x64 | PvZ2-<改版名>-<版本>-Windows-x64.zip | 回读实际资产大小 |
+| iPhone/iPad | PvZ2-<改版名>-<版本>-iOS.ipa | 回读实际资产大小 |
+
+独立 `windows-v*`、`ios-v*` 及不同平台版本号的旧做法已废弃。原历史 release 保留；本轮未齐时保持 draft 并报告待验证项。
+
+## CI 重试
+
+严格按 [SKILL.md 的 S3.2](../SKILL.md) 执行（第一轮 5 次失败→询问并等待 10 分钟→第二轮 5 次失败→等待 30 分钟→第三轮 5 次失败→停止报告）。明确要求挂机时每轮 5 次、失败间隔 10 分钟，持续至成功或用户停止。cancelled 且无失败步骤按基础设施失败计数，queued/in_progress 继续观察；记录全部工作流、run/attempt、时间、链接和日志尾部。
+
+## README 与 About
+
+S4 使用 `templates/render-readme.py <answers.json> <repo>` 生成互链双语 README。About 示例（按目标平台填写）：
 
 ```
-PvZ2: {{MOD_NAME}} {{GAME_VERSION}} on {{PLATFORMS}} (no jailbreak, no JIT, no emulator)
+PvZ2: {{MOD_NAME}} {{GAME_VERSION}} on {{PLATFORMS}} | Original mod: {{MOD_AUTHOR}} | Port: {{HOST_AUTHOR}}
 ```
-
-## 若 Q3 = 不创建仓库
-
-跳过本文件的所有网络操作；仅在本地交付 `.github/workflows/` 骨架与 README，
-把 `git remote add` / `gh repo create` / `gh release create` 留作给用户的命令清单。

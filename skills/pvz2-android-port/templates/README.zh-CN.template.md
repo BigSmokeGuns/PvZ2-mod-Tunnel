@@ -1,5 +1,7 @@
 <h1 align="center">{{MOD_NAME}}-Darwin</h1>
 
+{{BANNER}}
+
 <p align="center"><a href="README.md">English</a></p>
 
 <p align="center"><b>《植物大战僵尸2》{{MOD_NAME}} 模组，运行在 {{PLATFORMS}} 上。</b><br>无需越狱、无需 JIT、无需模拟器。</p>
@@ -40,7 +42,15 @@ PvZ2: {{MOD_NAME}} {{GAME_VERSION}} 的 {{PLATFORMS}} 版。游戏自己的 Andr
 mod 由原作者制作；本移植由移植作者制作。
 每个版本的更新说明见 [Releases]({{REPO_URL}}/releases) 页面。
 
-## 安装
+## 状态
+
+{{STATUS_ZH}}
+
+## 安装游戏
+
+### 第一步：通过改版官方渠道获取 APK 和 OBB
+
+{{COMMUNITY_ZH}}
 
 {{INSTALL_STEPS_ZH}}
 
@@ -58,4 +68,4 @@ mod 由原作者制作；本移植由移植作者制作。
 
 {{LICENSE}}。分发构建产物时请一并附上源码。
 
-植物大战僵尸 2 及其素材归 EA 和 PopCap 所有。除非下载页明确说明包含游戏文件，否则本项目不附带它们。
+植物大战僵尸 2 及其素材归 EA 和 PopCap 所有。正式发布包采用 Slim，游戏文件由玩家自行准备。

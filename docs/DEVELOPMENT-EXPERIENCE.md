@@ -275,3 +275,25 @@ APK 的 lib/arm64-v8a/*.so ──converter/──► Mach-O dylibs（+ .facts �
 ## 9. 对本仓库（PvZ2-mod-Tunnel）的引申
 
 本仓库的姊妹文件 `skills/pvz2-android-port/SKILL.md` 将上述经验固化为可挂载的移植 Skill 定义（适用场景 / 核心能力 / 输入要求 / 输出规范 / 能力边界 / 验收清单）。两份文档都不含具体移植代码——方法论、流程与验收标准才是可复用资产；代码随目标改版与基座版本变化，应由 `tools/relocate/` 等幂等工具在具体项目里生成。
+
+
+---
+
+## 10. LegendEX 与 Myth 的后续经验（本轮补充）
+
+以下内容基于移植工程的 README、源码、提交历史与报告核对。历史版本用于说明开发过程中形成的经验，当前规则以新版 Skill 与需求总表为准。
+
+| 工程 | 已核实事实 | 对后续移植的规则 |
+|---|---|---|
+| [LegendEX-Darwin](https://github.com/BigSmokeGuns/PvZ2LegendEX-Darwin) | `runtime/tools/pvz2-windows-settings.c` 中有 GENERAL / GAMEPLAY / KEYBOARD / FILES / ABOUT 五页、INI 暂停键配置；0.1.2 发布说明记载默认 Esc、改键、冲突检查、清除与恢复默认。 | 五页独立 Settings.exe 和实际键位、文件管理行为作为最低验收。 |
+| LegendEX-Darwin | 中英 README 记录作者、头图、Slim 安装流程、官方 QQ 群或公告、Windows 实跑以及 iOS 真机待测；0.1.2 发布说明写明本次仅更新 Windows，iOS 仍为 0.1.1。 | README 由五问生成，正式发布必须双平台同版并重新构建；真机待测据实标注。 |
+| [Thyme-Darwin](https://github.com/BigSmokeGuns/Thyme-Darwin) | 0.2.4 发布说明同样只更新 Windows，iOS 仍为 0.1.0。此前 R37/R38 已约定双平台统一发布。 | 执行新版统一发布规范，以两个附件和相同版本的验收门禁覆盖旧分平台路径。 |
+| [Myth-Darwin](https://github.com/BigSmokeGuns/Myth-Darwin) | `docs/reports/f1-guest-map.md` 以 LegendEX 2.2 为参照，恢复目标 75,924 个函数边界，匹配 26,156 对函数，38 个锚点（35 高置信、2 中置信、1 仅代码匹配）。 | 从 APK 二进制出发，用 .eh_frame、字符串/调用图、RTTI、调用点与指令流重定位；记录证据和置信度。 |
+| Myth-Darwin | AOT loader 候选包含额外两个模组原生库，运行时驱动明确加载该库；0.1.0 说明记载 Windows 可进入实际关卡、iOS 完成编译，真机安装与运行仍待验证；README 记载原 APK/OBB 足以离线游玩。 | 混合型优先复用静态重链接 + 运行时兼容机制，按实际依赖和钩子机制完成验证。 |
+
+### 10.1 取证规则与不确定项
+
+- Myth 的报告与代码支持从原始 APK+OBB 开展混合型移植。不同引擎世代、架构、资源与原生依赖仍须逐一取证。
+- Myth 后续暂停注册表偏移通过目标调用点调整；本次检查未获得该修改后的实机热键验收记录，标记待确认；iOS 真机体验同样待确认。
+- LegendEX、Thyme 分平台发布是历史事实。统一发布、三轮计数及等待/挂机协议是本轮用户确认的执行规则。
+- 新增的五问、模板、验收及更新 Skill 规则在 `skills/pvz2-android-port/references/USER-REQUIREMENTS.md` 中从 R59 记录。

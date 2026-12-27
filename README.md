@@ -2,11 +2,12 @@
 
 安卓《植物大战僵尸 2》改版 → iOS / Windows 移植的**经验沉淀与 Skill 定义**仓库。
 
-本仓库不包含任何移植代码与游戏资源，只沉淀三样可复用资产：
+本仓库不包含任何移植代码与游戏资源，只沉淀四类可复用资产：
 
 1. **开发经验总结**——对 Thyme-Darwin（及其上游 Reflourished-Darwin）完整开发史、关键决策、技术难点与问题处理方式的结构化复盘，区分事实与推断，并声明资料缺失范围；
 2. **移植 Skill 定义**——把上述经验固化为可挂载的 Skill（适用场景 / 核心能力 / 输入要求 / 输出规范 / 能力边界 / 验收清单）；
-3. **用户要求总表**——Thyme 全过程中用户提出的全部要求（产品形态、命名、设置工具、发布、README 教程、协作方式），含验收标准与换改版复用清单。
+3. **用户要求总表**——Thyme 全过程中用户提出的全部要求（产品形态、命名、设置工具、发布、README 教程、协作方式），含验收标准与换改版复用清单；
+4. **更新 Skill 定义**——将 AI 对话里经用户验收的改进持续沉淀为通用规则。
 
 ## 文档
 
@@ -14,17 +15,24 @@
 |---|---|
 | [docs/DEVELOPMENT-EXPERIENCE.md](docs/DEVELOPMENT-EXPERIENCE.md) | 项目目标与背景、架构/方案演进、关键决策、主要技术难点、问题处理方式、迭代过程、可复用经验与教训、事实/推断对照、缺失范围 |
 | [skills/pvz2-android-port/SKILL.md](skills/pvz2-android-port/SKILL.md) | **可重复执行的移植流水线**（S0 信息收集 → S1 通用文件 → S2 配置 → S3 构建 → S4 文档 → S5 仓库创建 → S6 验收；每阶段有门禁）；末尾附「用户要求基线」压缩版 |
-| [skills/pvz2-android-port/references/USER-REQUIREMENTS.md](skills/pvz2-android-port/references/USER-REQUIREMENTS.md) | Thyme 全程用户要求总表 R01–R58：用户要求原意 / 验收标准 / Thyme 落点 + 换改版的可复用验收清单 |
+| [skills/pvz2-android-port/references/USER-REQUIREMENTS.md](skills/pvz2-android-port/references/USER-REQUIREMENTS.md) | 历次用户要求总表 R01–R68：用户要求原意 / 验收标准 / Thyme 落点 + 换改版的可复用验收清单 |
+| [skills/pvz2-tunnel-update/SKILL.md](skills/pvz2-tunnel-update/SKILL.md) | **PvZ2-Tunnel-Update**：提取已验收对话需求、检测冲突、追加规则和需求编号、更新模板与版本 |
 | [skills/pvz2-android-port/GENERIC-FILES.md](skills/pvz2-android-port/GENERIC-FILES.md) | 与具体 mod 无关的通用文件清单（约 75% 的文件），新改版先整体复用 |
 | [skills/pvz2-android-port/templates/](skills/pvz2-android-port/templates/) | 模板：`game-json` / `hooks-json`、双语 README、占位符说明、README 渲染脚本、工作流说明 |
 
-## 开工前三问（Skill 强制要求）
+## 开工前五问（移植 Skill 强制门禁）
 
-使用本 Skill 启动任何移植任务时，**必须先向用户确认**（见 SKILL.md §零）：
+1. 改版原作者或团队是谁？
+2. 官方 Discord 或 QQ 群是什么？没有可靠群组时使用作者主页或官方公告。
+3. 需要移植到 iOS、Windows 还是两者？默认两者，iOS 优先。
+4. 仓库头图文件在哪里？允许无头图。
+5. 是否已有 GitHub 仓库？若有，提供链接；若没有，确认是否创建及私有/公共。
 
-1. **mod 原作者是谁**（写入 README 与仓库说明的致谢/作者信息）；
-2. **产物是否包含原版 APK 和 OBB**——不包含时，App 首次打开必须引导用户自行导入 APK/OBB；
-3. **是否创建 GitHub 仓库**——创建时，README 与仓库描述里要区分版本与各自的作者。
+五问及条件追问全部确认后推进 S0–S6。正式发布采用 Slim；任一平台更新均统一升版、重新构建同版本双平台，并在一个 tag 下发布 Windows zip 与 iOS ipa 两个正式附件。
+
+## 持续更新 Skill
+
+在首次移植成功后的原对话中，用户提出并验收新需求后，说「把刚才的修改写进 skill」「沉淀到 skill」或「更新移植 skill」，即可触发 PvZ2-Tunnel-Update。它将已验证改动抽象为通用规则，检测冲突、更新需求总表/版本及模板，并生成可审阅的 diff。
 
 ## 背景项目（事实来源）
 
@@ -32,6 +40,8 @@
 |---|---|---|
 | [oenderg/Reflourished-Darwin](https://github.com/oenderg/Reflourished-Darwin) | 上游：完成 ELF→Mach-O 静态重链接 + Husk 派生运行时 + 驱动的"最难部分" | GPL-2.0 |
 | [BigSmokeGuns/Thyme-Darwin](https://github.com/BigSmokeGuns/Thyme-Darwin) | Thyme 1.0.thy 的 iPhone/iPad/Mac/Windows 移植（本复盘对象） | GPL-2.0 |
+| [BigSmokeGuns/PvZ2LegendEX-Darwin](https://github.com/BigSmokeGuns/PvZ2LegendEX-Darwin) | Windows 功能形态及安装体验基准 | GPL-2.0 |
+| [BigSmokeGuns/Myth-Darwin](https://github.com/BigSmokeGuns/Myth-Darwin) | 混合型原生库适配、地址重定位与运行证据 | GPL-2.0 |
 | BigSmokeGuns/Thyme-AT（私有） | 地址重定位工具 `tools/relocate/`、ADR、PORT-PLAN、guest-map 报告 | MIT |
 
 ## 资料范围声明

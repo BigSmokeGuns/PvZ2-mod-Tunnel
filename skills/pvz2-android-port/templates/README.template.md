@@ -1,5 +1,7 @@
 <h1 align="center">{{MOD_NAME}}-Darwin</h1>
 
+{{BANNER}}
+
 <p align="center"><a href="README.zh-CN.md">中文（简体）</a></p>
 
 <p align="center"><b>PvZ2: {{MOD_NAME}} on {{PLATFORMS}}.</b><br>No jailbreak, no JIT, no emulator.</p>
@@ -40,7 +42,15 @@ ahead of time into ordinary code for each system, so it runs like any other app.
 The mod's author made the game modification; the port author made this Apple/Windows port.
 See the [Releases]({{REPO_URL}}/releases) page for each version's notes.
 
-## Install
+## Status
+
+{{STATUS_EN}}
+
+## Installing the game
+
+### Step 1: Obtain APK and OBB from the official mod community
+
+{{COMMUNITY_EN}}
 
 {{INSTALL_STEPS}}
 
@@ -59,5 +69,4 @@ See the [Releases]({{REPO_URL}}/releases) page for each version's notes.
 {{LICENSE}}, because this is a derivative of the upstream porting project. If you hand out a
 build, hand out the source with it.
 
-Plants vs. Zombies 2 and its assets belong to EA and PopCap. This project ships none of them
-unless the download explicitly says it includes game files.
+Plants vs. Zombies 2 and its assets belong to EA and PopCap. Official releases use the Slim format; players supply their own game files.
