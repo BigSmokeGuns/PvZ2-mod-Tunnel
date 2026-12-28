@@ -15,7 +15,7 @@
 |---|---|
 | [docs/DEVELOPMENT-EXPERIENCE.md](docs/DEVELOPMENT-EXPERIENCE.md) | 项目目标与背景、架构/方案演进、关键决策、主要技术难点、问题处理方式、迭代过程、可复用经验与教训、事实/推断对照、缺失范围 |
 | [skills/pvz2-android-port/SKILL.md](skills/pvz2-android-port/SKILL.md) | **可重复执行的移植流水线**（S0 信息收集 → S1 通用文件 → S2 配置 → S3 构建 → S4 文档 → S5 仓库创建 → S6 验收；每阶段有门禁）；末尾附「用户要求基线」压缩版 |
-| [skills/pvz2-android-port/references/USER-REQUIREMENTS.md](skills/pvz2-android-port/references/USER-REQUIREMENTS.md) | 历次用户要求总表 R01–R68：用户要求原意 / 验收标准 / Thyme 落点 + 换改版的可复用验收清单 |
+| [skills/pvz2-android-port/references/USER-REQUIREMENTS.md](skills/pvz2-android-port/references/USER-REQUIREMENTS.md) | 历次用户要求总表 R01–R69：用户要求原意 / 验收标准 / Thyme 落点 + 换改版的可复用验收清单 |
 | [skills/pvz2-tunnel-update/SKILL.md](skills/pvz2-tunnel-update/SKILL.md) | **PvZ2-Tunnel-Update**：提取已验收对话需求、检测冲突、追加规则和需求编号、更新模板与版本 |
 | [skills/pvz2-android-port/GENERIC-FILES.md](skills/pvz2-android-port/GENERIC-FILES.md) | 与具体 mod 无关的通用文件清单（约 75% 的文件），新改版先整体复用 |
 | [skills/pvz2-android-port/templates/](skills/pvz2-android-port/templates/) | 模板：`game-json` / `hooks-json`、双语 README、占位符说明、README 渲染脚本、工作流说明 |

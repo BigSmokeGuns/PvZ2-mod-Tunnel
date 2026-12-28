@@ -22,7 +22,7 @@
 任一平台完成更新后，从同一提交重新构建两平台，统一 VERSION 和 tag `v<版本>`。例如 0.2.0 的 Windows 和 IPA 均为新构建，即使只有 Windows 代码变动。
 
 1. 两个工作流选择同一目标提交和版本，关闭单平台自动公开发布，先生成 artifact 或统一 draft。
-2. 检查 Windows zip 内 Settings.exe 和游戏启动，iOS Slim 安装导入及真实运行，两个平台均通过 Skill 的 S6。
+2. 检查 Windows zip 内 Settings.exe 和游戏启动；实际进入关卡，分别验证键盘和鼠标选卡后的植物预览、草坪行列十字及亮度设置（R69）。iOS Slim 安装导入及真实运行，两个平台均通过 Skill 的 S6。
 3. 校验 ZIP/IPA 文件名及包内版本、VERSION、tag、源提交一致。
 4. 汇集恰好两个正式附件，保证无 APK/OBB；GitHub 自动生成的 source code 除外，CI 输入草稿独立管理。
 5. Release Notes 中列出实际下载文件名、大小和链接，并使用 S6 完成状态决定是否发布。

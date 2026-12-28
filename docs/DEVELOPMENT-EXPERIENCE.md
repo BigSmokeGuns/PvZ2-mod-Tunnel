@@ -297,3 +297,31 @@ APK 的 lib/arm64-v8a/*.so ──converter/──► Mach-O dylibs（+ .facts �
 - Myth 后续暂停注册表偏移通过目标调用点调整；本次检查未获得该修改后的实机热键验收记录，标记待确认；iOS 真机体验同样待确认。
 - LegendEX、Thyme 分平台发布是历史事实。统一发布、三轮计数及等待/挂机协议是本轮用户确认的执行规则。
 - 新增的五问、模板、验收及更新 Skill 规则在 `skills/pvz2-android-port/references/USER-REQUIREMENTS.md` 中从 R59 记录。
+
+---
+
+## 11. Windows 植物预览正常但十字标记消失（2026-12-27）
+
+### 11.1 现象与根因
+
+用户提供四款改版的关卡截图：Myth 与 Evolve 的植物预览和行列十字正常；Thyme 与 LegendEX 只有选中植物预览，缺少十字高亮。设置已存在，默认亮度为 45%。两款故障工程的 `husk-tl-pvz2.c` 仍引用旧基座的光标放置检查、服务及应用地址，其中旧分配器入口 `0x531190` 落在目标非代码区。仅检查原有 38 个 `GUEST_` 锚点会漏掉这些额外的裸地址。
+
+### 11.2 目标构建取证示例
+
+以正常工作的 Evolve 为参照，对比 Thyme / LegendEX 库；两后者的 `libPVZ2.so` 仅三个包名后缀字节不同。依据 ARM64 指令流、PLT/GOT 重定位和调用点得到以下实例：
+
+| 用途 | Thyme / LegendEX 地址 | 证据 |
+|---|---|---|
+| LawnApp 全局 | `0x26e9d00` | Board getter `0xd2c330` 经 GOT `0x26677f8` 重定位到该全局，再读 app+0x9a8；确认候选属于当前 Board。 |
+| 放置服务全局 / 初始化 | `0x26c0f60` / `0x9fed74` | 初始化中 ADRP/STR 写入目标全局，归一化指令 26/32 匹配。 |
+| 分配器入口 | `0x5699f0` | PLT 经 GOT `0x265ee30` 解析 `_Znwm`。 |
+| 放置判定 | `0x9ffb20` | 对应 Evolve `0x9f7fe8`，64/64 归一化指令一致。 |
+| 网格检查 | `0x11293c8` | 对应 Evolve `0x1112c7c`，40/40 归一化指令一致。 |
+
+修复使用目标原生地址、验证 LawnApp 候选对应当前 Board，宿主十字绘制逻辑沿用既有实现。以上数值仅适用于验证过的目标库；每个其他构建必须重新核实。详见 [Thyme 14c8a8f](https://github.com/BigSmokeGuns/Thyme-Darwin/commit/14c8a8f) 与 [LegendEX e813b38](https://github.com/BigSmokeGuns/PvZ2LegendEX-Darwin/commit/e813b38) 的 `docs/reports/f1-guest-map.md`。
+
+### 11.3 验收与后续规则
+
+- 新 Windows ZIP 下载后用独立存档副本进入实际关卡；运行日志出现草坪几何 `valid 1`、9×5、`known 1 allowed 1`、`cross 1`，默认亮度 45%，并记录键盘选卡后的原生 pending cursor。
+- 用户确认两款运行通过，随后 [Thyme v0.3.1](https://github.com/BigSmokeGuns/Thyme-Darwin/releases/tag/v0.3.1) 与 [LegendEX v0.1.3](https://github.com/BigSmokeGuns/PvZ2LegendEX-Darwin/releases/tag/v0.1.3) 均成为正式 Latest，分别含 Windows ZIP 和 iOS IPA。iOS 真机验收、亮度两端及所有地图的全面测试仍无本次证据。
+- 新增 R69：将鼠标与快捷键选卡后的植物指针、行列十字和亮度调节设为所有 Windows 移植的实际关卡验收项；依次检查选中状态、几何、原生放置判定和宿主绘制。即使没有 `GUEST_` 前缀也检查目标地址。已正常改版不重复升版，修复版按 R64 双平台同版发布。
